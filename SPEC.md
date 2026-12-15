@@ -57,8 +57,8 @@ Use `unit`, `integration`, and `e2e` pytest markers. Run `.venv/bin/python check
 ### Work record
 
 - Issue: [RPS-001](https://github.com/XimenaMacavilca12/is218rps005/issues/1)
-- Pull request: Pending
-- CI run: Pending
+- Pull request: [RPS-001 #2](https://github.com/XimenaMacavilca12/is218rps005/pull/2)
+- CI run: [Python checks for the game and tests](https://github.com/XimenaMacavilca12/is218rps005/actions/runs/49455544222)
 
 ### Implementation
 
@@ -100,3 +100,7 @@ website. The keyboard controls also worked properly. I found
 it easier to use the keyboard than moving my cursor over
 the buttons each time.
 
+
+### AI assistance
+
+ChatGPT helped plan the round, write the rules and tests, simplify the winning conditions after Pylint flagged them, and prepare the pull request and evidence. I reviewed the matchup, ran the checks locally and played the game with keyboard controls.
