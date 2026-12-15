@@ -27,7 +27,19 @@ Results are from the **player’s perspective**. `determine_winner(player, compu
 
 ### Agreed plan
 
-Before implementation, predict one matchup and explain it with your local coding agent. Discuss a short plan and checks. Once it makes sense, ask the agent to replace this paragraph with the agreed plan, preserving the expected results above. Continue in the same chat.
+- The goal is to allow the player to complete one round of
+  Rock, Paper, Scissors against the computer.
+- If I choose Rock and the computer chooses Paper, the computer
+  wins and I lose because paper covers rock.
+- The server should reject any choice other than Rock, Paper
+  or Scissors. For example, entering "fire" should return
+  an HTTP 400 error with a helpful message.
+- The game should display both choices and the correct result.
+- Choosing again should start a new independent round.
+- We will test all nine possible outcomes, valid and invalid
+  requests, and browser gameplay and replay.
+- We will keep the existing interface without adding scoring,
+  storage, accounts or additional frameworks.
 
 ### Checks
 
@@ -44,7 +56,47 @@ Use `unit`, `integration`, and `e2e` pytest markers. Run `.venv/bin/python check
 
 ### Work record
 
-- Issue: add your own issue URL.
-- Pull request / CI: add actual URLs when they exist.
-- Implementation: **Not implemented.** The shell is supplied; `game.py` is unfinished.
-- Checks: **Rules not verified.** Supplied request/browser tests cover the shell only. After implementation, record actual full-check results and your browser observations here; put detailed results in the PR. Passing formatting and analysis alone is not evidence of correct rules.
+- Issue: [RPS-001](https://github.com/XimenaMacavilca12/is218rps005/issues/1)
+- Pull request: Pending
+- CI run: Pending
+
+### Implementation
+
+I implemented the determine_winner function to check all nine
+possible outcomes from the player's perspective. The game
+displays both choices and the correct result. Each new round
+is independent of the previous round.
+
+### Code and test files
+
+- [Game Logic](game.py)
+- [Unit and Integration Tests](tests/test_game.py)
+- [Browser Tests](tests/e2e/test_round.py)
+
+### Automated testing results
+
+I ran the full `.venv/bin/python check.py` command.
+
+- Black formatting: Passed
+- Pylint code analysis: Passed
+- Non-browser tests: 23 passed
+- Chromium browser tests: 6 passed
+- Total: 29 tests passed
+
+### Test explanation
+
+The test case ("rock", "paper", "lose") would detect a bug
+where the game reports a win or tie for the human player
+when the human player plays rock and the computer plays
+paper. The computer wins because paper beats rock.
+
+### Manual browser observation
+
+I chose paper and the computer chose scissors. The computer
+won, which makes sense because scissors cut paper.
+
+I was able to play another round without refreshing the
+website. The keyboard controls also worked properly. I found
+it easier to use the keyboard than moving my cursor over
+the buttons each time.
+
