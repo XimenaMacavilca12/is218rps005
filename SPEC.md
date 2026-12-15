@@ -99,8 +99,3 @@ I was able to play another round without refreshing the
 website. The keyboard controls also worked properly. I found
 it easier to use the keyboard than moving my cursor over
 the buttons each time.
-
-
-### AI assistance
-
-ChatGPT helped plan the round, write the rules and tests, simplify the winning conditions after Pylint flagged them, and prepare the pull request and evidence. I reviewed the matchup, ran the checks locally and played the game with keyboard controls.
